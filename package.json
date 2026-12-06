@@ -5,6 +5,7 @@
 		"net": "blink net/net.blink --yes --quiet",
 		"prebuild": "bun scripts/generate-build-hash.ts && bun run net",
 		"build": "rbxtsc",
+		"check": "bun run build && biome ci . && eslint src/",
 		"watch": "bun scripts/watch.ts",
 		"test": "bun run build && gate test",
 		"serve": "gate serve",
