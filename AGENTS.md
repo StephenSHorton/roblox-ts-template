@@ -41,11 +41,14 @@ bun install --frozen-lockfile
 bun run build
 bunx biome ci .
 bun eslint src/
-hearth run -- bun run test       # PC; see Tests
+bun run check                    # the per-card check (build, biome, eslint)
+hearth run -- bun run test       # PC, before a release; see Tests
 gate push --dry-run --json       # with gate serve running: no .spec paths
 ```
 
 `bun run lint` auto-fixes; the commands above are the non-writing checks.
+
+**Card checks stay light.** `bun run check` (build, biome, eslint) is the check for a finished card, and it is the repo's **check command in Hearth** (Settings, Repos): set it there when the repo is added, because Hearth's guess is `bun run test`. Never make `bun run test` (or anything that runs `gate test` on every spec) a per-card check: each run builds everything and starts a hidden test Studio (about 4 GB), so cards wait a long time and the PC runs out of RAM. A card runs its own targeted specs (`gate test <folder or file>` / `-t <name>`); the full suite runs before a release.
 
 ## World geometry
 
